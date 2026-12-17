@@ -8,7 +8,8 @@ Script em Python para converter automaticamente todos os arquivos `.pdf` da past
 .
 ├── arquivos_pdf/      # Coloque aqui os arquivos .pdf originais
 ├── arquivos_pdfa/     # Os arquivos convertidos em PDF/A serão salvos aqui
-└── converter_pdfa.py  # Script principal
+├── converter_pdfa.py  # Script de conversão para PDF/A
+└── verificar_pdfa.py  # Script de verificação recursiva de PDF/A
 ```
 
 ## Pré-requisitos
@@ -46,4 +47,29 @@ python3 converter_pdfa.py
 - Processar também subpastas dentro de `arquivos_pdf`:
   ```bash
   python3 converter_pdfa.py --recursivo
+  ```
+
+## Verificar se os arquivos estão em PDF/A
+
+O script `verificar_pdfa.py` percorre **recursivamente** a pasta `arquivos_pdfa` (incluindo subpastas) e verifica se todos os arquivos possuem cabeçalho PDF válido e metadados do padrão PDF/A (`pdfaid:part` e `pdfaid:conformance`).
+
+```bash
+python3 verificar_pdfa.py
+```
+
+O script retorna código de saída `0` se todos os arquivos forem PDF/A válidos, ou `1` caso algum arquivo seja inválido.
+
+### Opções úteis do verificador
+
+- Exibir apenas os arquivos que **não** estão em PDF/A:
+  ```bash
+  python3 verificar_pdfa.py --somente-erros
+  ```
+- Exigir também o perfil de saída `OutputIntent (/GTS_PDFA1)`:
+  ```bash
+  python3 verificar_pdfa.py --exigir-output-intent
+  ```
+- Verificar outra pasta específica:
+  ```bash
+  python3 verificar_pdfa.py --pasta /caminho/da/pasta
   ```
